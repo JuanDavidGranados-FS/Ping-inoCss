@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Esta línea indica que el documento es HTML5 -->
+
+<html lang="en">
+<!-- lang="en" define que el contenido de la página está en inglés (importante para accesibilidad y SEO) -->
+
+<head>
+    <!-- Aquí va la configuración de la página (no se muestra visualmente al usuario) -->
+
+    <meta charset="UTF-8" />
+    <!-- charset="UTF-8" permite usar caracteres especiales como tildes y emojis -->
+
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Con esta línea conectamos un archivo CSS externo llamado "styles.css" -->
+
+    <title>Penguin</title>
+    <!-- El texto dentro de <title> aparece en la pestaña del navegador -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Hace que la página sea responsive: 
+         - width=device-width adapta la página al ancho del dispositivo (móvil, tablet, etc.) 
+         - initial-scale=1.0 establece el zoom inicial -->
+</head>
+
+<body>
+    <!-- Todo lo que está dentro de <body> es el contenido visible de la página -->
+
+    <div class="left-mountain"></div>
+    <!-- Montaña izquierda (se dibuja y da estilo con CSS) -->
+
+    <div class="back-mountain"></div>
+    <!-- Montaña de fondo (otra figura decorativa hecha con CSS) -->
+
+    <div class="sun"></div>
+    <!-- El sol, que también se dibuja con CSS -->
+
+    <div class="penguin">
+        <!-- Contenedor principal del pingüino -->
+
+        <div class="penguin-head">
+            <!-- Cabeza del pingüino -->
+
+            <div class="face left"></div>
+            <div class="face right"></div>
+            <!-- Caras izquierda y derecha (para formar la cara del pingüino) -->
+
+            <div class="chin"></div>
+            <!-- La barbilla -->
+
+            <div class="eye left">
+                <div class="eye-lid"></div>
+                <!-- Ojo izquierdo y su párpado -->
+            </div>
+
+            <div class="eye right">
+                <div class="eye-lid"></div>
+                <!-- Ojo derecho y su párpado -->
+            </div>
+
+            <div class="blush left"></div>
+            <div class="blush right"></div>
+            <!-- Los rubores de las mejillas -->
+
+            <div class="beak top"></div>
+            <div class="beak bottom"></div>
+            <!-- Pico del pingüino (parte superior e inferior) -->
+        </div>
+
+        <div class="shirt">
+            <!-- Una camiseta decorativa para el pingüino -->
+            <div>💜</div>
+            <!-- Emoji de corazón morado -->
+            <p>I CSS</p>
+            <!-- Texto que probablemente diga "I love CSS" (juego con el corazón y CSS) -->
+        </div>
+
+        <div class="penguin-body">
+            <!-- Cuerpo del pingüino -->
+
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+            <!-- Alas izquierda y derecha -->
+
+            <div class="foot left"></div>
+            <div class="foot right"></div>
+            <!-- Patas izquierda y derecha -->
+        </div>
+    </div>
+
+    <div class="ground"></div>
+    <!-- El suelo o tierra donde está el pingüino -->
+</body>
+
+</html>

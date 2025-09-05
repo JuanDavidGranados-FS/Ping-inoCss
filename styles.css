@@ -1,0 +1,319 @@
+:root {
+    /* Variables CSS: nos permiten guardar colores o valores para reutilizarlos */
+    --penguin-face: white;
+    /* Color blanco para la cara del pingüino */
+    --penguin-picorna: orange;
+    /* Color naranja para el pico y pies */
+    --penguin-skin: gray;
+    /* Color gris para la piel/plumas */
+}
+
+body {
+    /* Fondo con un degradado (azul claro -> amarillo claro) */
+    background: linear-gradient(45deg, rgb(118, 201, 255), rgb(247, 255, 222));
+    margin: 0;
+    /* Quita el margen por defecto del body */
+    padding: 0;
+    /* Quita el padding por defecto */
+    width: 100%;
+    /* Hace que el body ocupe todo el ancho */
+    height: 100vh;
+    /* Hace que el body tenga el 100% de la altura visible */
+    overflow: hidden;
+    /* Esconde lo que sobresalga de la pantalla */
+}
+
+.left-mountain {
+    /* Montaña de la izquierda */
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(rgb(203, 241, 228), rgb(80, 183, 255));
+    position: absolute;
+    /* Se coloca en posición fija dentro de la página */
+    transform: skew(0deg, 44deg);
+    /* Deforma la figura para que parezca una montaña inclinada */
+    z-index: 2;
+    /* Orden de apilamiento, más grande = más adelante */
+    margin-top: 100px;
+}
+
+.back-mountain {
+    /* Montaña del fondo */
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(rgb(203, 241, 228), rgb(47, 170, 255));
+    position: absolute;
+    z-index: 1;
+    /* Va detrás de la otra montaña */
+    transform: rotate(45deg);
+    /* La rota para dar forma triangular */
+    left: 110px;
+    /* Mueve hacia la derecha */
+    top: 225px;
+    /* Mueve hacia abajo */
+}
+
+.sun {
+    /* El sol */
+    width: 200px;
+    height: 200px;
+    background-color: yellow;
+    position: absolute;
+    border-radius: 50%;
+    /* Convierte el cuadrado en un círculo */
+    top: -75px;
+    /* Se sale un poco de la pantalla por arriba */
+    right: -75px;
+    /* Se sale un poco a la derecha */
+}
+
+.penguin {
+    /* Contenedor del pingüino */
+    width: 300px;
+    height: 300px;
+    margin: auto;
+    /* Lo centra horizontalmente */
+    margin-top: 75px;
+    /* Lo baja un poco desde arriba */
+    z-index: 4;
+    /* Está por encima de montañas y sol */
+    position: relative;
+    /* Sus hijos se posicionan respecto a este */
+    transition: transform 1s ease-in-out 0ms;
+    /* Transición suave cuando cambie su tamaño */
+}
+
+.penguin * {
+    /* Todos los elementos dentro de .penguin tendrán posición absoluta */
+    position: absolute;
+}
+
+.penguin:active {
+    /* Cuando se hace clic sobre el pingüino */
+    transform: scale(1.5);
+    /* Se agranda 1.5 veces */
+    cursor: not-allowed;
+    /* Cambia el cursor */
+}
+
+.penguin-head {
+    /* Cabeza del pingüino */
+    width: 50%;
+    height: 45%;
+    background: linear-gradient(45deg, var(--penguin-skin), rgb(239, 240, 228));
+    border-radius: 70% 70% 65% 65%;
+    /* Bordes redondeados tipo óvalo */
+    top: 10%;
+    left: 25%;
+    z-index: 1;
+}
+
+.face {
+    /* Parte blanca de la cara */
+    width: 60%;
+    height: 70%;
+    background-color: var(--penguin-face);
+    border-radius: 70% 70% 60% 60%;
+    top: 15%;
+}
+
+.face.left {
+    left: 5%;
+}
+
+.face.right {
+    right: 5%;
+}
+
+.chin {
+    /* Barbilla blanca */
+    width: 90%;
+    height: 70%;
+    background-color: var(--penguin-face);
+    top: 25%;
+    left: 5%;
+    border-radius: 70% 70% 100% 100%;
+}
+
+.eye {
+    /* Ojos negros */
+    width: 15%;
+    height: 17%;
+    background-color: black;
+    top: 45%;
+    border-radius: 50%;
+    /* Forma circular */
+}
+
+.eye.left {
+    left: 25%;
+}
+
+.eye.right {
+    right: 25%;
+}
+
+.eye-lid {
+    /* Párpado (cubre parte del ojo con color de cara) */
+    width: 150%;
+    height: 100%;
+    background-color: var(--penguin-face);
+    top: 25%;
+    left: -23%;
+    border-radius: 50%;
+}
+
+.blush {
+    /* Mejillas rosadas */
+    width: 15%;
+    height: 10%;
+    background-color: pink;
+    top: 65%;
+    border-radius: 50%;
+}
+
+.blush.left {
+    left: 15%;
+}
+
+.blush.right {
+    right: 15%;
+}
+
+.beak {
+    /* Pico del pingüino */
+    height: 10%;
+    background-color: var(--penguin-picorna);
+    border-radius: 50%;
+}
+
+.beak.top {
+    width: 20%;
+    top: 60%;
+    left: 40%;
+}
+
+.beak.bottom {
+    width: 16%;
+    top: 65%;
+    left: 42%;
+}
+
+.shirt {
+    /* Camiseta con texto "I ❤️ CSS" */
+    font: bold 25px Helvetica, sans-serif;
+    top: 165px;
+    left: 127.5px;
+    z-index: 1;
+    color: #6a6969;
+}
+
+.shirt div {
+    /* El corazón dentro de la camiseta */
+    font-weight: initial;
+    top: 22.5px;
+    left: 12px;
+}
+
+.penguin-body {
+    /* Cuerpo del pingüino */
+    width: 53%;
+    height: 45%;
+    background: linear-gradient( 45deg, rgb(134, 133, 133) 0%, rgb(234, 231, 231) 25%, white 67%);
+    border-radius: 80% 80% 100% 100%;
+    /* Óvalo más redondeado abajo */
+    top: 40%;
+    left: 23.5%;
+}
+
+.penguin-body::before {
+    /* Parte sombreada del cuerpo (pseudo-elemento) */
+    content: "";
+    position: absolute;
+    width: 50%;
+    height: 45%;
+    background-color: var(--penguin-skin);
+    top: 10%;
+    left: 25%;
+    border-radius: 0% 0% 100% 100%;
+    opacity: 70%;
+    /* Un poco transparente */
+}
+
+.arm {
+    /* Alas del pingüino */
+    width: 30%;
+    height: 60%;
+    background: linear-gradient(90deg, var(--penguin-skin), rgb(209, 210, 199));
+    border-radius: 30% 30% 30% 120%;
+    z-index: -1;
+    /* Se coloca detrás del cuerpo */
+}
+
+.arm.left {
+    /* Ala izquierda */
+    top: 35%;
+    left: 5%;
+    transform-origin: top left;
+    /* El punto de rotación será arriba a la izquierda */
+    transform: rotate(130deg) scaleX(-1);
+    /* Se rota y se refleja */
+    animation: 3s linear infinite wave;
+    /* Se mueve con la animación "wave" */
+}
+
+.arm.right {
+    /* Ala derecha */
+    top: 0%;
+    right: -5%;
+    transform: rotate(-45deg);
+}
+
+@keyframes wave {
+    /* Animación para que el ala izquierda parezca que saluda */
+    10% {
+        transform: rotate(110deg) scaleX(-1);
+    }
+    20% {
+        transform: rotate(130deg) scaleX(-1);
+    }
+    30% {
+        transform: rotate(110deg) scaleX(-1);
+    }
+    40% {
+        transform: rotate(130deg) scaleX(-1);
+    }
+}
+
+.foot {
+    /* Pies del pingüino */
+    width: 15%;
+    height: 30%;
+    background-color: var(--penguin-picorna);
+    top: 85%;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.foot.left {
+    left: 25%;
+    transform: rotate(80deg);
+}
+
+.foot.right {
+    right: 25%;
+    transform: rotate(-80deg);
+}
+
+.ground {
+    /* Suelo donde está el pingüino */
+    width: 100vw;
+    /* Todo el ancho de la ventana */
+    height: calc(100vh - 300px);
+    /* Altura de la pantalla menos el alto del pingüino */
+    background: linear-gradient(90deg, rgb(88, 175, 236), rgb(182, 255, 255));
+    z-index: 3;
+    position: absolute;
+    margin-top: -58px;
+    /* Lo sube un poco */
+}
